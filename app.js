@@ -262,9 +262,15 @@
     return out;
   }
   function foot() {
-    var site = S[P_SITE], links = contactLinks(site);
-    var c = links.length ? h('span', { class: 'foot-c' }) : null;
-    links.forEach(function (a, i) { if (i) c.append(' · '); c.append(a); });
+    var site = S[P_SITE], c = null;
+    if (editing) {
+      if (page !== 'elena') c = h('span', { class: 'foot-c' }, 'Email ',
+        ed('span', {}, site, 'email', P_SITE, { ph: 'nome@esempio.it' }), ' · Instagram ',
+        ed('span', {}, site, 'instagram', P_SITE, { ph: '@profilo' }));
+    } else {
+      var links = contactLinks(site);
+      if (links.length) { c = h('span', { class: 'foot-c' }); links.forEach(function (a, i) { if (i) c.append(' · '); c.append(a); }); }
+    }
     return h('footer', { class: 'foot' },
       ed('span', {}, site, 'footer', P_SITE, { ph: 'Testo in fondo alla pagina' }),
       c,
