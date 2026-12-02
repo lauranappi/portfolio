@@ -96,6 +96,7 @@
     e.addEventListener('input', function () {
       var v = e.innerText.replace(/ /g, ' ');
       obj[key] = opts.multi ? v.replace(/\n{2,}/g, '\n') : v.replace(/\n/g, ' ');
+      if (opts.mark) { var mk = document.querySelector('.mark'); if (mk) mk.textContent = first(obj[key]); }
       markDirty(path);
     });
     e.addEventListener('paste', function (ev) {
@@ -293,7 +294,7 @@
         h('div', { class: 'in' + (heroArt ? ' with-art' : '') },
           h('div', { class: 'tx' },
             ed('p', { class: 'eyebrow' }, site, 'nome', P_SITE, { ph: 'Nome e cognome' }),
-            ed('h1', {}, site, 'titolo', P_SITE, { ph: 'Titolo' })),
+            ed('h1', {}, site, 'titolo', P_SITE, { ph: 'Titolo', mark: true })),
           heroArt)),
       main, foot());
     document.title = (site.nome || 'Portfolio') + ' — Portfolio';
@@ -321,7 +322,7 @@
     var head = h('div', { class: 'in' },
       h('a', { class: 'back', href: 'index.html' }, '← Tutte le sezioni'),
       h('p', { class: 'num' }, ROMAN[i] + '.'),
-      ed('h1', {}, d, 'nome', path, { ph: 'Nome sezione' }),
+      ed('h1', {}, d, 'nome', path, { ph: 'Nome sezione', mark: true }),
       showIntro ? ed('p', { class: 'intro' }, d, 'intro', path, { multi: true, ph: 'Presenta questa sezione in due righe' }) : null);
     app.replaceChildren(nav(),
       h('div', { class: 'page-head' }, mark(first(d.nome)), head),
@@ -351,7 +352,7 @@
       var cols = h('div', { class: 'cols' + (art ? ' with-art' : '') }, text, art);
     var page = h('article', { class: 'elena' },
       h('a', { class: 'back', href: 'index.html' }, '← Portfolio'),
-      ed('h1', {}, elena, 'titolo', P_ELENA, { ph: 'Titolo' }),
+      ed('h1', {}, elena, 'titolo', P_ELENA, { ph: 'Titolo', mark: true }),
       h('div', { class: 'hr' }),
       cols);
     app.replaceChildren(nav(),
