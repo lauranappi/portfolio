@@ -33,7 +33,7 @@ figcaption{margin-top:10px;min-height:24px;font-size:14px;color:var(--mid)}
 
 .page-head{position:relative;overflow:hidden}
 .page-head .in{position:relative;max-width:1216px;margin:0 auto;padding:56px 32px}
-.back{font-size:14px;color:var(--mid)}
+.back{display:inline-block;font-size:14px;color:var(--mid);padding:12px 16px;margin:-12px -16px;position:relative;z-index:2}
 .num{margin:36px 0 6px;font-family:var(--serif);font-style:italic;font-size:88px;line-height:1;color:var(--accent)}
 .page-head h1{margin:0 0 18px;font-size:clamp(44px,7vw,84px);line-height:1.05}
 .intro{margin:0;max-width:540px;font-size:18px;line-height:1.7;color:var(--mid)}
