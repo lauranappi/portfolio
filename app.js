@@ -227,11 +227,24 @@
         : h('h2', {}, h('a', { href: 'sezione.html?s=' + slug }, ROMAN[i] + '. ' + (d.nome || slug)));
       main.append(h('section', { class: 'sec' }, title, row));
     });
+    var heroArt = null;
+    if (site.disegno || editing) {
+      heroArt = h('figure', { class: 'art hero-art' });
+      if (site.disegno) heroArt.append(h('img', { src: imgSrc(site.disegno), alt: '' }));
+      else heroArt.append(h('div', { class: 'art-ph' }, 'Aggiungi disegno'));
+      if (editing) {
+        heroArt.classList.add('editable');
+        heroArt.title = 'Clicca per cambiare il disegno (meglio PNG senza sfondo)';
+        heroArt.addEventListener('click', function () { pickImage(site, P_SITE, 'disegno'); });
+      }
+    }
     app.replaceChildren(nav(),
       h('div', { class: 'hero' }, mark(first(site.titolo)),
-        h('div', { class: 'in' },
-          ed('p', { class: 'eyebrow' }, site, 'nome', P_SITE, { ph: 'Nome e cognome' }),
-          ed('h1', {}, site, 'titolo', P_SITE, { ph: 'Titolo' }))),
+        h('div', { class: 'in' + (heroArt ? ' with-art' : '') },
+          h('div', { class: 'tx' },
+            ed('p', { class: 'eyebrow' }, site, 'nome', P_SITE, { ph: 'Nome e cognome' }),
+            ed('h1', {}, site, 'titolo', P_SITE, { ph: 'Titolo' })),
+          heroArt)),
       main, foot());
     document.title = (site.nome || 'Portfolio') + ' — Portfolio';
   }

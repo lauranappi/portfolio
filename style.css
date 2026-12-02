@@ -122,3 +122,9 @@ body.editing{padding-bottom:84px}
 .art-ph{border:1px dashed var(--line);border-radius:14px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:var(--mid);font-size:14px}
 .art.editable{cursor:pointer;outline:1px dashed var(--line);outline-offset:8px}
 @media(max-width:820px){.cols.with-art{grid-template-columns:minmax(0,1fr);gap:32px}.art{position:static;max-width:300px;justify-self:start}}
+
+.hero .in.with-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:48px;align-items:center}
+.hero .in.with-art h1{max-width:none}
+.hero-art{position:static;justify-self:end;max-width:300px;margin:0}
+@media(max-width:820px){.hero .in.with-art{grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:20px}}
+@media(max-width:560px){.hero .in.with-art{grid-template-columns:minmax(0,1fr) minmax(0,110px);gap:12px}}

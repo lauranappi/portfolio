@@ -17,6 +17,9 @@ content:
       - name: footer
         label: Testo in fondo alla pagina
         type: string
+      - name: disegno
+        label: Disegno accanto al titolo (PNG senza sfondo)
+        type: image
 
   - name: ombra
     label: "I. Ombra"
