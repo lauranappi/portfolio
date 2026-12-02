@@ -1,0 +1,87 @@
+media:
+  input: images/uploads
+  output: images/uploads
+
+content:
+  - name: sito
+    label: Home e testi generali
+    type: file
+    path: content/sito.json
+    fields:
+      - name: nome
+        label: Nome e cognome
+        type: string
+      - name: titolo
+        label: Titolo della home
+        type: string
+      - name: footer
+        label: Testo in fondo alla pagina
+        type: string
+
+  - name: ombra
+    label: "I. Ombra"
+    type: file
+    path: content/ombra.json
+    fields: &sezione
+      - name: nome
+        label: Nome della sezione
+        type: string
+      - name: intro
+        label: Presentazione (due righe)
+        type: text
+      - name: opere
+        label: Opere (le prime 5 compaiono nella home)
+        type: object
+        list: true
+        fields:
+          - name: immagine
+            label: Immagine
+            type: image
+          - name: titolo
+            label: Titolo dell'opera
+            type: string
+          - name: tecnica
+            label: Tecnica
+            type: string
+          - name: anno
+            label: Anno
+            type: string
+
+  - name: pittura
+    label: "II. Pittura"
+    type: file
+    path: content/pittura.json
+    fields: *sezione
+
+  - name: incisioni
+    label: "III. Incisioni"
+    type: file
+    path: content/incisioni.json
+    fields: *sezione
+
+  - name: disegno
+    label: "IV. Disegno"
+    type: file
+    path: content/disegno.json
+    fields: *sezione
+
+  - name: lastre
+    label: "V. Lastre"
+    type: file
+    path: content/lastre.json
+    fields: *sezione
+
+  - name: elena
+    label: Pagina Elena
+    type: file
+    path: content/elena.json
+    fields:
+      - name: titolo
+        label: Titolo
+        type: string
+      - name: sopra
+        label: Etichetta sopra il titolo
+        type: string
+      - name: testo
+        label: Testo (riga vuota = nuovo paragrafo)
+        type: text
