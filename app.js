@@ -125,8 +125,9 @@
           var c = document.createElement('canvas');
           c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
           c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-          var url = c.toDataURL('image/jpeg', 0.86);
-          var name = 'images/uploads/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.jpg';
+          var png = /png|webp|gif/.test(f.type) && key === 'disegno';
+          var url = png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.86);
+          var name = 'images/uploads/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + (png ? '.png' : '.jpg');
           pending[name] = { b64: url.split(',')[1], url: url, sent: false };
           op[key] = name;
           markDirty(path);
@@ -273,14 +274,25 @@
     } else {
       paras(elena.testo).forEach(function (p, i) { text.append(h('p', { class: i === 0 ? 'lead' : null }, p)); });
     }
-    var cols = h('div', { class: 'cols' }, text);
-    var art = h('article', { class: 'elena' },
+    var art = null;
+      if (elena.disegno || editing) {
+        art = h('figure', { class: 'side art' });
+        if (elena.disegno) { art.append(h('img', { src: imgSrc(elena.disegno), alt: '' })); }
+        else { art.append(h('div', { class: 'art-ph' }, 'Aggiungi disegno')); }
+        if (editing) {
+          art.classList.add('editable');
+          art.title = 'Clicca per cambiare il disegno (meglio PNG senza sfondo)';
+          art.addEventListener('click', function () { pickImage(elena, P_ELENA, 'disegno'); });
+        }
+      }
+      var cols = h('div', { class: 'cols' + (art ? ' with-art' : '') }, text, art);
+    var page = h('article', { class: 'elena' },
       h('a', { class: 'back', href: 'index.html' }, '← Portfolio'),
       ed('h1', {}, elena, 'titolo', P_ELENA, { ph: 'Titolo' }),
       h('div', { class: 'hr' }),
       cols);
     app.replaceChildren(nav(),
-      h('div', { class: 'page-head' }, mark(first(elena.titolo)), art), foot());
+      h('div', { class: 'page-head' }, mark(first(elena.titolo)), page), foot());
     document.title = (elena.titolo || 'Elena') + ' — ' + (site.nome || 'Portfolio');
   }
 

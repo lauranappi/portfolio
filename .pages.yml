@@ -79,3 +79,6 @@ content:
       - name: testo
         label: Testo (a capo = nuovo paragrafo)
         type: text
+      - name: disegno
+        label: Disegno accanto al testo (PNG senza sfondo)
+        type: image
