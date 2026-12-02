@@ -9,7 +9,10 @@ content:
     path: content/sito.json
     fields:
       - name: nome
-        label: Nome e cognome
+        label: Nome e cognome (header)
+        type: string
+      - name: sopra
+        label: Riga sopra il titolo (facoltativa)
         type: string
       - name: titolo
         label: Titolo della home

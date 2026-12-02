@@ -309,7 +309,7 @@
       h('div', { class: 'hero' }, mark(first(site.titolo)),
         h('div', { class: 'in' + (heroArt ? ' with-art' : '') },
           h('div', { class: 'tx' },
-            ed('p', { class: 'eyebrow' }, site, 'nome', P_SITE, { ph: 'Nome e cognome' }),
+            (editing || (site.sopra || '').trim()) ? ed('p', { class: 'eyebrow' }, site, 'sopra', P_SITE, { ph: 'Riga sopra il titolo (facoltativa)' }) : null,
             ed('h1', {}, site, 'titolo', P_SITE, { ph: 'Titolo', mark: true })),
           heroArt)),
       main, foot());
