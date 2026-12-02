@@ -40,9 +40,6 @@ content:
           - name: titolo
             label: Titolo dell'opera
             type: string
-          - name: tecnica
-            label: Tecnica
-            type: string
           - name: anno
             label: Anno
             type: string
@@ -79,12 +76,6 @@ content:
       - name: titolo
         label: Titolo
         type: string
-      - name: sopra
-        label: Etichetta sopra il titolo
-        type: string
-      - name: foto
-        label: Foto
-        type: image
       - name: testo
-        label: Testo (riga vuota = nuovo paragrafo)
+        label: Testo (a capo = nuovo paragrafo)
         type: text

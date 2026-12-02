@@ -36,7 +36,7 @@
   }
   function secPath(slug) { return 'content/' + slug + '.json'; }
   function paras(t) {
-    return String(t || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return String(t || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
   }
   function first(t) { return (t || '').trim().charAt(0); }
   function imgSrc(s) {
@@ -95,7 +95,7 @@
     if (opts.ph) e.setAttribute('data-ph', opts.ph);
     e.addEventListener('input', function () {
       var v = e.innerText.replace(/ /g, ' ');
-      obj[key] = opts.multi ? v.replace(/\n{3,}/g, '\n\n') : v.replace(/\n/g, ' ');
+      obj[key] = opts.multi ? v.replace(/\n{2,}/g, '\n') : v.replace(/\n/g, ' ');
       markDirty(path);
     });
     e.addEventListener('paste', function (ev) {
@@ -147,17 +147,14 @@
     if (s) ph.append(h('img', { src: s, alt: op.titolo || '', loading: 'lazy' }));
     else if (editing) ph.append(h('span', { class: 'addimg' }, '+ immagine'));
     var cap = h('figcaption', {});
-    if (detail) {
-      cap.append(ed('span', { class: 't' }, op, 'titolo', path, { ph: 'Titolo' }));
-      if (editing) {
-        cap.append(ed('span', { class: 's' }, op, 'tecnica', path, { ph: 'Tecnica' }),
-          ed('span', { class: 's' }, op, 'anno', path, { ph: 'Anno' }));
-      } else {
-        var meta = [op.tecnica, op.anno].filter(Boolean).join(' · ');
-        if (meta) cap.append(h('span', { class: 's' }, meta));
-      }
+    if (editing) {
+      cap.append(ed('span', { class: 't' }, op, 'titolo', path, { ph: 'Titolo' }),
+        h('span', { class: 'dot' }, ' • '),
+        ed('span', { class: 'y' }, op, 'anno', path, { ph: 'Anno' }));
     } else {
-      cap.append(ed('span', {}, op, 'titolo', path, { ph: 'Titolo' }));
+      if (op.titolo) cap.append(h('span', { class: 't' }, op.titolo));
+      if (op.titolo && op.anno) cap.append(h('span', { class: 'dot' }, ' • '));
+      if (op.anno) cap.append(h('span', { class: 'y' }, op.anno));
     }
     var fig = h('figure', {}, ph, cap);
     if (editing) {
@@ -270,29 +267,15 @@
 
   function renderElena() {
     var site = S[P_SITE], elena = S[P_ELENA];
-    var s = imgSrc(elena.foto);
-    var hasPhoto = !!s || editing;
     var text = h('div', { class: 'text' });
     if (editing) {
-      text.append(ed('div', { class: 'body-edit' }, elena, 'testo', P_ELENA, { multi: true, ph: 'Scrivi qui. Una riga vuota = nuovo paragrafo.' }));
+      text.append(ed('div', { class: 'body-edit' }, elena, 'testo', P_ELENA, { multi: true, ph: 'Scrivi qui. Vai a capo per un nuovo paragrafo.' }));
     } else {
       paras(elena.testo).forEach(function (p, i) { text.append(h('p', { class: i === 0 ? 'lead' : null }, p)); });
     }
-    var cols = h('div', { class: 'cols' + (hasPhoto ? ' with-photo' : '') });
-    if (hasPhoto) {
-      var ph = h('div', { class: 'ph portrait', style: 'background:' + TONES[0] });
-      if (s) ph.append(h('img', { src: s, alt: elena.titolo || '' }));
-      else ph.append(h('span', { class: 'addimg' }, '+ foto'));
-      if (editing) {
-        ph.classList.add('pick');
-        ph.addEventListener('click', function () { pickImage(elena, P_ELENA, 'foto'); });
-      }
-      cols.append(h('figure', { class: 'side' }, ph));
-    }
-    cols.append(text);
+    var cols = h('div', { class: 'cols' }, text);
     var art = h('article', { class: 'elena' },
       h('a', { class: 'back', href: 'index.html' }, '← Portfolio'),
-      (editing || elena.sopra) ? ed('p', { class: 'kicker' }, elena, 'sopra', P_ELENA, { ph: 'Etichetta' }) : null,
       ed('h1', {}, elena, 'titolo', P_ELENA, { ph: 'Titolo' }),
       h('div', { class: 'hr' }),
       cols);

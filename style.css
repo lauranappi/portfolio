@@ -39,8 +39,9 @@ figcaption{margin-top:10px;min-height:24px;font-size:14px;color:var(--mid)}
 .intro{margin:0;max-width:540px;font-size:18px;line-height:1.7;color:var(--mid)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;border-top:1px solid var(--line);padding-top:40px}
 .grid figcaption{margin-top:12px}
-.grid .t{display:block;font-family:var(--serif);font-size:20px;color:var(--ink)}
-.grid .s{display:block;margin-top:2px;font-size:13px;color:var(--mid)}
+.t{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.dot{color:var(--accent)}
+.y{font-size:14px;color:var(--mid)}
 .empty{grid-column:1/-1;color:var(--mid);font-style:italic}
 
 .article{position:relative;max-width:620px;margin:0 auto;padding:72px 32px 0}
@@ -68,7 +69,7 @@ figcaption{margin-top:10px;min-height:24px;font-size:14px;color:var(--mid)}
 /* pagina Elena */
 .elena{position:relative;max-width:1216px;margin:0 auto;padding:56px 32px 0}
 .elena .kicker{margin:44px 0 14px}
-.elena h1{margin:0 0 36px;font-size:clamp(52px,9vw,96px);line-height:1}
+.elena h1{margin:44px 0 36px;font-size:clamp(52px,9vw,96px);line-height:1}
 .elena .hr{border-top:1px solid var(--line);margin:0 0 44px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
 .cols.with-photo{grid-template-columns:minmax(0,420px) minmax(0,640px);gap:56px;align-items:start}
