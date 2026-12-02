@@ -254,10 +254,20 @@
       h('span', { class: 'tag' }, 'portfolio'),
       right);
   }
+  function igHandle(v) { return String(v || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/\/$/, ''); }
+  function contactLinks(site) {
+    var out = [], em = String(site.email || '').trim(), ig = igHandle(site.instagram);
+    if (em) out.push(h('a', { href: 'mailto:' + em }, em));
+    if (ig) out.push(h('a', { href: 'https://instagram.com/' + ig, target: '_blank', rel: 'noopener' }, '@' + ig));
+    return out;
+  }
   function foot() {
-    var site = S[P_SITE];
+    var site = S[P_SITE], links = contactLinks(site);
+    var c = links.length ? h('span', { class: 'foot-c' }) : null;
+    links.forEach(function (a, i) { if (i) c.append(' · '); c.append(a); });
     return h('footer', { class: 'foot' },
       ed('span', {}, site, 'footer', P_SITE, { ph: 'Testo in fondo alla pagina' }),
+      c,
       editing ? null : adminCtl());
   }
   function mark(letter) { return h('div', { class: 'mark', 'aria-hidden': 'true' }, letter); }
@@ -350,11 +360,20 @@
         }
       }
       var cols = h('div', { class: 'cols' + (art ? ' with-art' : '') }, text, art);
+      var site = S[P_SITE], contatti = null;
+      if (editing) {
+        contatti = h('div', { class: 'contatti' }, h('h2', {}, 'Contatti'),
+          h('p', {}, h('span', { class: 'lbl' }, 'Email '), ed('span', {}, site, 'email', P_SITE, { ph: 'nome@esempio.it' })),
+          h('p', {}, h('span', { class: 'lbl' }, 'Instagram '), ed('span', {}, site, 'instagram', P_SITE, { ph: '@profilo' })));
+      } else {
+        var cl = contactLinks(site);
+        if (cl.length) { contatti = h('div', { class: 'contatti' }, h('h2', {}, 'Contatti')); cl.forEach(function (a) { contatti.append(h('p', {}, a)); }); }
+      }
     var page = h('article', { class: 'elena' },
       h('a', { class: 'back', href: 'index.html' }, '← Portfolio'),
       ed('h1', {}, elena, 'titolo', P_ELENA, { ph: 'Titolo', mark: true }),
       h('div', { class: 'hr' }),
-      cols);
+      cols, contatti);
     app.replaceChildren(nav(),
       h('div', { class: 'page-head' }, mark(first(elena.titolo)), page), foot());
     document.title = (elena.titolo || 'Elena') + ' — ' + (site.nome || 'Portfolio');

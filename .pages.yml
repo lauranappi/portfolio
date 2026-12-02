@@ -17,6 +17,12 @@ content:
       - name: footer
         label: Testo in fondo alla pagina
         type: string
+      - name: email
+        label: Email (contatti)
+        type: string
+      - name: instagram
+        label: Instagram (contatti)
+        type: string
       - name: disegno
         label: Disegno accanto al titolo (PNG senza sfondo)
         type: image

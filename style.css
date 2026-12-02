@@ -163,3 +163,11 @@ body.editing{padding-bottom:84px}
 .lb-card{max-width:calc(100vw - 80px);max-height:calc(100vh - 80px)}
 .lb-img img{height:calc(100vh - 80px);max-width:calc(100vw - 80px - 220px)}
 }
+
+.foot-c a{color:var(--mid);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot-c a:hover{color:var(--accent);border-color:var(--accent)}
+.contatti{max-width:620px;margin:56px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.contatti h2{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink)}
+.contatti p{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.contatti a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+.contatti .lbl{color:var(--mid);font-size:15px}
