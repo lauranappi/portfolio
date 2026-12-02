@@ -82,6 +82,9 @@ content:
       - name: sopra
         label: Etichetta sopra il titolo
         type: string
+      - name: foto
+        label: Foto
+        type: image
       - name: testo
         label: Testo (riga vuota = nuovo paragrafo)
         type: text
