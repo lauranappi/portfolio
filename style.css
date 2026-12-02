@@ -171,3 +171,5 @@ body.editing{padding-bottom:84px}
 .contatti p{margin:0 0 6px;font-size:18px;color:var(--ink)}
 .contatti a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
 .contatti .lbl{color:var(--mid);font-size:15px}
+.contatti .ed,.foot-c .ed{display:inline-block;min-width:11em;min-height:1.4em;padding:1px 8px;vertical-align:baseline;border-bottom:1px dashed var(--line);-webkit-user-select:text;user-select:text}
+.foot-c .ed{min-width:9em}
