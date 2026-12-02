@@ -158,3 +158,8 @@ body.editing{padding-bottom:84px}
 .lb-img img{height:calc(100vh - 24px);width:auto;max-height:none;max-width:calc(100vw - 24px - 220px);object-fit:contain;background:var(--card)}
 .lb-info{padding:28px 20px}
 }
+@media(min-width:761px){
+.lb{padding:40px}
+.lb-card{max-width:calc(100vw - 80px);max-height:calc(100vh - 80px)}
+.lb-img img{height:calc(100vh - 80px);max-width:calc(100vw - 80px - 220px)}
+}
