@@ -365,6 +365,28 @@
     else if (page === 'sezione') renderSection();
     else if (page === 'elena') renderElena();
     window.scrollTo(0, y);
+    fitRatios();
+  }
+
+  /* Un solo formato per tutte le anteprime di una fila/griglia: la proporzione mediana delle opere (limitata), così nessuna viene tagliata troppo. */
+  function fitRatios() {
+    Array.prototype.forEach.call(document.querySelectorAll('.row,.grid'), function (box) {
+      var srcs = Array.prototype.map.call(box.querySelectorAll('.ph img'), function (i) { return i.src; });
+      if (!srcs.length) return;
+      var left = srcs.length, r = [];
+      function done() {
+        if (--left > 0 || !r.length) return;
+        r.sort(function (a, b) { return a - b; });
+        var m = Math.min(1.5, Math.max(0.62, r[Math.floor((r.length - 1) / 2)]));
+        box.style.setProperty('--ar', m.toFixed(3));
+      }
+      srcs.forEach(function (u) {
+        var im = new Image();
+        im.onload = function () { if (im.naturalWidth && im.naturalHeight) r.push(im.naturalWidth / im.naturalHeight); done(); };
+        im.onerror = done;
+        im.src = u;
+      });
+    });
   }
 
   /* ---------- area riservata ---------- */
