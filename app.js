@@ -141,6 +141,18 @@
     inp.click();
   }
 
+  function lightbox(src, text) {
+    var ov = h('div', { class: 'lb', role: 'dialog', 'aria-modal': 'true' },
+      h('img', { src: src, alt: text || '' }),
+      text ? h('p', {}, text) : null,
+      h('button', { type: 'button', class: 'lb-x', 'aria-label': 'Chiudi' }, '×'));
+    function close() { ov.remove(); document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    ov.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    document.body.append(ov);
+  }
   var TONE_N = 0;
   function plate(op, k, detail, path, list, idx) {
     var ph = h('div', { class: 'ph', style: 'background:' + TONES[k % TONES.length] });
@@ -158,6 +170,13 @@
       if (op.anno) cap.append(h('span', { class: 'y' }, op.anno));
     }
     var fig = h('figure', {}, ph, cap);
+    if (!editing && s) {
+      ph.classList.add('zoom');
+      ph.setAttribute('role', 'button'); ph.setAttribute('tabindex', '0');
+      var open = function () { lightbox(s, [op.titolo, op.anno].filter(Boolean).join(' • ')); };
+      ph.addEventListener('click', open);
+      ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    }
     if (editing) {
       ph.classList.add('pick');
       ph.addEventListener('click', function () { pickImage(op, path); });

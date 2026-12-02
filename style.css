@@ -135,3 +135,8 @@ body.editing{padding-bottom:84px}
 .hero-art{margin-right:48px}
 @media(max-width:820px){.hero-art{margin-right:20px}}
 @media(max-width:560px){.hero-art{margin-right:8px}}
+.ph.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(245,240,232,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 24px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;object-fit:contain;border-radius:6px}
+.lb p{margin:0;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.lb-x{position:absolute;top:14px;right:18px;background:none;border:0;font-size:34px;line-height:1;color:var(--mid);cursor:pointer;padding:8px 12px}
