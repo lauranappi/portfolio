@@ -152,3 +152,9 @@ body.editing{padding-bottom:84px}
 .lb-img{padding:0;background:none;display:block;line-height:0}
 .lb-img img{border-radius:0;max-width:calc(100vw - 48px - 250px);max-height:calc(100vh - 48px)}
 @media(max-width:760px){.lb-card{grid-template-columns:auto;width:auto;justify-self:center}.lb-img{padding:0}.lb-img img{max-width:calc(100vw - 24px);max-height:62vh}}
+@media(min-width:761px){
+.lb{padding:12px}
+.lb-card{max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);grid-template-columns:auto 220px;border-radius:16px}
+.lb-img img{height:calc(100vh - 24px);width:auto;max-height:none;max-width:calc(100vw - 24px - 220px);object-fit:contain;background:var(--card)}
+.lb-info{padding:28px 20px}
+}
